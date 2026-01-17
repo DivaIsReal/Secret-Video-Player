@@ -1,0 +1,41 @@
+{
+  "name": "secret-video-player",
+  "version": "1.0.0",
+  "description": "Secret Video Player with Encryption",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64"
+  },
+  "keywords": ["video", "encryption", "secure"],
+  "author": "You",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0"
+  },
+  "build": {
+    "appId": "com.secretvideoplayer.app",
+    "productName": "Secret Video Player",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
